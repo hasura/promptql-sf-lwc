@@ -1,0 +1,45 @@
+<template>
+    <div class="iframe-container" style={containerStyle}>
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner 
+                    alternative-text="Loading content..." 
+                    size="medium">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={hasError}>
+            <div class="error-container">
+                <lightning-icon 
+                    icon-name="utility:error" 
+                    size="medium" 
+                    variant="error">
+                </lightning-icon>
+                <p class="error-message">{errorMessage}</p>
+                <lightning-button
+                    label="Retry"
+                    variant="brand"
+                    onclick={handleRetry}
+                    class="retry-btn">
+                </lightning-button>
+            </div>
+        </template>
+
+        <!-- Iframe -->
+        <template if:false={hasError}>
+            <iframe
+                src={url}
+                class="promptql-iframe"
+                style={iframeStyle}
+                title={title}
+                onload={handleIframeLoad}
+                onerror={handleIframeError}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </template>
+    </div>
+</template>
