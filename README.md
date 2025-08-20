@@ -7,10 +7,7 @@ This directory contains Lightning Web Components (LWC) for integrating PromptQL 
 ### promptQLIframe
 An iframe-based component that embeds the existing web playground:
 - Embeds the full web playground via iframe
-- Secure cross-origin communication
-- Fullscreen support
 - Loading and error states
-- Configurable security sandbox
 
 ## Installation and Deployment
 
